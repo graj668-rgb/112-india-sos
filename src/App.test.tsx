@@ -30,8 +30,8 @@ describe('112 India SOS End-to-End Flows', () => {
     expect(screen.getByRole('link', { name: /Other services/i })).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('link', { name: /Other services/i }));
-    expect(screen.getByText('Ambulance')).toBeInTheDocument();
-    expect(screen.getByText('Cyber Crime')).toBeInTheDocument();
+    expect(screen.getByText('Medical')).toBeInTheDocument();
+    expect(screen.getByText('Elderly')).toBeInTheDocument();
   });
 
   it('completes full SOS flow: Trigger -> Sending -> Received -> Camera -> Details -> Stop', () => {
@@ -110,5 +110,71 @@ describe('112 India SOS End-to-End Flows', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Thakur Chowk' }));
     fireEvent.click(screen.getByRole('button', { name: /Confirm pin/i }));
     expect(screen.getByText(/Thakur Chowk, Thapar Gate Rd/i)).toBeInTheDocument();
+  });
+
+  it('renders status chips in both sending and active stages and toggles volunteer switch', () => {
+    vi.useFakeTimers();
+    renderApp('/');
+
+    fireEvent.click(screen.getByRole('button', { name: /112 SOS/i }));
+    expect(screen.getByText('Location · sharing…')).toBeInTheDocument();
+    const sendingVolSwitch = screen.getByRole('switch', { name: /Volunteers/i });
+    expect(sendingVolSwitch).toHaveAttribute('aria-checked', 'true');
+    fireEvent.click(sendingVolSwitch);
+    expect(sendingVolSwitch).toHaveAttribute('aria-checked', 'false');
+    expect(screen.getByText('Volunteers · off')).toBeInTheDocument();
+
+    act(() => {
+      vi.advanceTimersByTime(2500);
+    });
+    expect(screen.getByText('Location shared')).toBeInTheDocument();
+    const activeSilentSwitch = screen.getByRole('switch', { name: /Silent/i });
+    expect(activeSilentSwitch).toHaveAttribute('aria-checked', 'true');
+
+    vi.useRealTimers();
+  });
+
+  it('sends an incident note from IncidentNoteCard on Received screen', () => {
+    renderApp('/received');
+    const input = screen.getByPlaceholderText('Briefly describe the situation.');
+    fireEvent.change(input, { target: { value: 'Near Gate 2' } });
+    fireEvent.click(screen.getByRole('button', { name: /Send note/i }));
+    expect(screen.getAllByText('Note sent').length).toBeGreaterThanOrEqual(1);
+  });
+
+  it('shows approximate location banner only when status is approximate', () => {
+    renderApp('/location');
+    expect(screen.getByText(/GPS accurate/i)).toBeInTheDocument();
+    expect(screen.queryByText(/Location approximate/i)).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /GPS: ±8 m/i }));
+    expect(screen.getByText(/Location approximate/i)).toBeInTheDocument();
+  });
+
+  it('renders new routes and clears notifications unread badge on visit', () => {
+    renderApp('/login');
+    fireEvent.click(screen.getByRole('button', { name: /Verify & continue/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Profile and history menu/i }));
+    const notifLink = screen.getByRole('link', { name: /Notifications/i });
+    expect(notifLink).toHaveTextContent('1');
+
+    fireEvent.click(notifLink);
+    expect(screen.getByRole('heading', { name: /Notifications/i })).toBeInTheDocument();
+    expect(screen.getByText(/PS Kondli jurisdiction updated/i)).toBeInTheDocument();
+
+    // Return to Home and verify unread badge cleared
+    fireEvent.click(screen.getByRole('link', { name: /Back to Home/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Profile and history menu/i }));
+    expect(screen.getByRole('link', { name: /Notifications/i })).not.toHaveTextContent('1');
+
+    renderApp('/trackme');
+    expect(screen.getByRole('heading', { name: 'TrackMe' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Start sharing/i })).toBeInTheDocument();
+
+    renderApp('/chat');
+    expect(screen.getByRole('heading', { name: /Chat us/i })).toBeInTheDocument();
+
+    renderApp('/about');
+    expect(screen.getByRole('heading', { name: /About us/i })).toBeInTheDocument();
   });
 });

@@ -55,7 +55,7 @@ export function EmergencyDock({ mode, onHoldComplete }: EmergencyDockProps) {
               <button
                 type="button"
                 onClick={() => setConfirmOpen(true)}
-                className="font-body text-label-sm text-primary underline hover:text-on-surface py-gutter-xs"
+                className="min-h-[48px] px-gutter-md inline-flex items-center justify-center font-body text-body-md text-primary underline hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
               >
                 {mode === 'sending' ? "Can't hold? Tap to cancel" : "Can't hold? Tap to stop"}
               </button>

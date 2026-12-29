@@ -59,3 +59,11 @@ export interface IncidentRecord {
   status: 'resolved' | 'cancelled';
   contactsNotified: number;
 }
+
+export interface AppNotification {
+  id: string;
+  title: string;
+  titleHi?: string;
+  time: string;
+  read: boolean;
+}

@@ -2,8 +2,10 @@ import { useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { AppHeader } from '../components/AppHeader';
 import { EmergencyDock } from '../components/EmergencyDock';
+import { IncidentNoteCard } from '../components/IncidentNoteCard';
 import { MobileShell } from '../components/MobileShell';
 import { StationCard } from '../components/StationCard';
+import { StatusChips } from '../components/StatusChips';
 import { formatRecTimer, useSos } from '../context/SosContext';
 
 export function ReceivedScreen() {
@@ -61,7 +63,7 @@ export function ReceivedScreen() {
         }
       />
 
-      <main className="flex-1 px-gutter-md py-gutter-sm flex flex-col justify-start gap-gutter-sm">
+      <main className="flex-1 px-gutter-md py-gutter-sm flex flex-col justify-start gap-gutter-sm overflow-y-auto">
         {/* Alert Received Status Card */}
         <section
           role="status"
@@ -87,7 +89,7 @@ export function ReceivedScreen() {
             <button
               type="button"
               onClick={toggleDiscreetMode}
-              className="min-h-[48px] px-2 rounded border border-outline text-on-surface-variant font-body text-label-sm hover:bg-surface-container-low shrink-0"
+              className="min-h-[48px] px-gutter-sm rounded border border-outline text-on-surface-variant font-body text-body-md hover:bg-surface-container-low shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
               aria-label="Switch to discreet dark screen"
             >
               Discreet
@@ -97,6 +99,10 @@ export function ReceivedScreen() {
             Delhi Police 112 dispatch notified. Sharing front + rear camera and location.
           </p>
         </section>
+
+        {/* Status Chips & Situation Note */}
+        <StatusChips stage="active" />
+        <IncidentNoteCard />
 
         {/* Live Camera Preview Card */}
         <Link
@@ -109,7 +115,7 @@ export function ReceivedScreen() {
               <span className="material-symbols-outlined text-4xl text-white/30" aria-hidden="true">
                 face
               </span>
-              <span className="absolute bottom-1.5 left-1.5 px-1.5 py-0.5 rounded-sm bg-on-surface/80 text-surface font-body text-label-sm">
+              <span className="absolute bottom-1.5 left-1.5 px-1.5 py-0.5 rounded-sm bg-on-surface/80 text-surface font-body text-body-md">
                 Front
               </span>
             </div>
@@ -117,7 +123,7 @@ export function ReceivedScreen() {
               <span className="material-symbols-outlined text-4xl text-white/30" aria-hidden="true">
                 streetview
               </span>
-              <span className="absolute bottom-1.5 left-1.5 px-1.5 py-0.5 rounded-sm bg-on-surface/80 text-surface font-body text-label-sm">
+              <span className="absolute bottom-1.5 left-1.5 px-1.5 py-0.5 rounded-sm bg-on-surface/80 text-surface font-body text-body-md">
                 Rear
               </span>
             </div>
@@ -128,8 +134,8 @@ export function ReceivedScreen() {
               </span>
             </div>
             <div className="absolute top-1.5 right-1.5 px-2 py-0.5 rounded-sm bg-surface-container-lowest/95 border border-outline text-primary flex items-center gap-1">
-              <span className="font-headline text-label-sm">Open camera</span>
-              <span className="material-symbols-outlined text-body-md" aria-hidden="true">
+              <span className="font-headline text-body-md">Open camera</span>
+              <span className="material-symbols-outlined text-title-md" aria-hidden="true">
                 chevron_right
               </span>
             </div>

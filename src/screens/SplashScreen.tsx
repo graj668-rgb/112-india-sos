@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { AppHeader } from '../components/AppHeader';
 import { EmergencyDock } from '../components/EmergencyDock';
 import { MobileShell } from '../components/MobileShell';
+import { QuickActions } from '../components/QuickActions';
 import { SosButton } from '../components/SosButton';
 import { StationCard } from '../components/StationCard';
 
@@ -12,7 +13,7 @@ export function SplashScreen() {
         rightSlot={
           <Link
             to="/login"
-            className="min-h-[48px] px-gutter-md rounded bg-primary text-on-primary flex items-center justify-center gap-gutter-xs font-headline text-label-sm hover:opacity-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary shrink-0"
+            className="min-h-[48px] px-gutter-md rounded bg-primary text-on-primary flex items-center justify-center gap-gutter-xs font-headline text-body-md hover:opacity-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary shrink-0"
           >
             <span className="material-symbols-outlined text-title-md" aria-hidden="true">
               login
@@ -32,8 +33,9 @@ export function SplashScreen() {
           <SosButton />
         </section>
 
-        <section className="w-full" aria-label="Station Details">
+        <section className="w-full flex flex-col gap-gutter-sm" aria-label="Station Details">
           <StationCard showAdjustPin />
+          <QuickActions />
         </section>
       </main>
 

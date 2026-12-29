@@ -4,6 +4,7 @@ import { AppHeader } from '../components/AppHeader';
 import { EmergencyDock } from '../components/EmergencyDock';
 import { MobileShell } from '../components/MobileShell';
 import { StationCard } from '../components/StationCard';
+import { StatusChips } from '../components/StatusChips';
 import { useSos } from '../context/SosContext';
 
 export function SendingScreen() {
@@ -27,7 +28,7 @@ export function SendingScreen() {
           <button
             type="button"
             onClick={failAlert}
-            className="px-2 py-1 rounded border border-outline bg-surface-container-lowest text-on-surface-variant font-body text-label-sm hover:bg-surface-container-low"
+            className="min-h-[48px] px-gutter-sm rounded border border-outline bg-surface-container-lowest text-on-surface-variant font-body text-body-md hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
           >
             Simulate fail
           </button>
@@ -70,7 +71,9 @@ export function SendingScreen() {
           </p>
         </button>
 
-        <p className="font-body text-label-sm text-on-surface-variant px-gutter-xs">
+        <StatusChips stage="sending" />
+
+        <p className="font-body text-body-md text-on-surface-variant px-gutter-xs">
           Not confirmed yet. If this takes long, call 112.
         </p>
 

@@ -52,7 +52,7 @@ export function LoginOtpScreen() {
           aria-label="OTP Verification"
         >
           <div className="flex flex-col gap-gutter-xs">
-            <label htmlFor="phone-input" className="font-headline text-label-sm text-on-surface">
+            <label htmlFor="phone-input" className="font-headline text-body-md text-on-surface">
               Mobile number · <span lang="hi">मोबाइल नंबर</span>
             </label>
             <input
@@ -62,19 +62,19 @@ export function LoginOtpScreen() {
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               required
-              className="min-h-[48px] w-full px-gutter-md rounded border border-outline bg-surface-container-lowest font-mono text-mono-md text-on-surface tabular-nums focus:border-primary focus:ring-primary"
+              className="min-h-[48px] w-full px-gutter-md rounded border border-outline-strong bg-surface-container-lowest font-mono text-mono-md text-on-surface tabular-nums focus:border-primary focus:ring-primary"
             />
           </div>
 
           <div className="flex flex-col gap-gutter-xs">
             <div className="flex items-center justify-between gap-gutter-sm">
-              <label htmlFor="otp-input" className="font-headline text-label-sm text-on-surface">
+              <label htmlFor="otp-input" className="font-headline text-body-md text-on-surface">
                 6-digit OTP · <span lang="hi">ओटीपी</span>
               </label>
               <button
                 type="button"
                 onClick={toggleSimulatedError}
-                className="font-body text-label-sm text-primary underline py-gutter-xs"
+                className="min-h-[48px] px-gutter-sm inline-flex items-center font-body text-body-md text-primary underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
               >
                 Test OTP error
               </button>
@@ -92,7 +92,7 @@ export function LoginOtpScreen() {
                 setOtp(e.target.value);
                 if (errorMsg) setErrorMsg(null);
               }}
-              className="min-h-[48px] w-full px-gutter-md rounded border border-outline bg-surface-container-lowest font-mono text-mono-md text-on-surface tracking-widest tabular-nums focus:border-primary focus:ring-primary"
+              className="min-h-[48px] w-full px-gutter-md rounded border border-outline-strong bg-surface-container-lowest font-mono text-mono-md text-on-surface tracking-widest tabular-nums focus:border-primary focus:ring-primary"
             />
           </div>
 
@@ -106,7 +106,7 @@ export function LoginOtpScreen() {
                 error
               </span>
               <div className="flex flex-col gap-gutter-xs">
-                <p className="font-headline text-label-sm">
+                <p className="font-headline text-body-md">
                   OTP could not be verified ·{' '}
                   <span lang="hi">ओटीपी सत्यापित नहीं हो सका</span>
                 </p>

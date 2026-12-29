@@ -3,9 +3,11 @@ import {
   DEFAULT_STATION,
   INITIAL_CONTACTS,
   INITIAL_HISTORY,
+  INITIAL_NOTIFICATIONS,
 } from '../data/mockData';
 import type {
   AlertStatus,
+  AppNotification,
   CameraMode,
   EmergencyContact,
   IncidentRecord,
@@ -44,6 +46,12 @@ interface SosContextValue {
   contacts: EmergencyContact[];
   history: IncidentRecord[];
   callToast: CallToast | null;
+  volunteerAssist: boolean;
+  silentComm: boolean;
+  trackMeActive: boolean;
+  incidentNote: string | null;
+  notifications: AppNotification[];
+  unreadCount: number;
   loginWithOtp: (phone: string) => void;
   logout: () => void;
   triggerSos: () => 'sending' | 'received' | 'failed';
@@ -62,6 +70,12 @@ interface SosContextValue {
   addEmergencyContact: (name: string, relation: string, phone: string) => void;
   triggerCallFeedback: (number: string, label: string) => void;
   dismissCallToast: () => void;
+  toggleVolunteerAssist: () => void;
+  toggleSilentComm: () => void;
+  startTrackMe: () => void;
+  stopTrackMe: () => void;
+  sendIncidentNote: (text: string) => void;
+  markNotificationsRead: () => void;
 }
 
 const SosContext = createContext<SosContextValue | null>(null);
@@ -103,6 +117,11 @@ export function SosProvider({ children }: { children: React.ReactNode }) {
   const [contacts, setContacts] = useState<EmergencyContact[]>(INITIAL_CONTACTS);
   const [history, setHistory] = useState<IncidentRecord[]>(INITIAL_HISTORY);
   const [callToast, setCallToast] = useState<CallToast | null>(null);
+  const [volunteerAssist, setVolunteerAssist] = useState(true);
+  const [silentComm, setSilentComm] = useState(true);
+  const [trackMeActive, setTrackMeActive] = useState(false);
+  const [incidentNote, setIncidentNote] = useState<string | null>(null);
+  const [notifications, setNotifications] = useState<AppNotification[]>(INITIAL_NOTIFICATIONS);
 
   const [location, setLocation] = useState<LocationState>({
     address: DEFAULT_STATION.address,
@@ -145,17 +164,36 @@ export function SosProvider({ children }: { children: React.ReactNode }) {
     setUserAuth('guest');
   }, []);
 
-  const confirmAlertReceivedForSession = useCallback((sessionId: number) => {
-    // Guard: late confirmation must never reopen a cancelled or ended alert
-    if (activeSessionIdRef.current !== sessionId) return;
-    setAlertStatus((current) => {
-      if (current === 'cancelled' || current === 'resolved' || current === 'idle') {
-        return current;
-      }
-      return 'received';
-    });
-    setAlertStartTime((prev) => prev ?? formatTimeNow());
+  const pushNotification = useCallback((title: string, titleHi?: string) => {
+    setNotifications((prev) => [
+      {
+        id: `notif-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        title,
+        titleHi,
+        time: formatTimeNow(),
+        read: false,
+      },
+      ...prev,
+    ]);
   }, []);
+
+  const confirmAlertReceivedForSession = useCallback(
+    (sessionId: number) => {
+      // Guard: late confirmation must never reopen a cancelled or ended alert
+      if (activeSessionIdRef.current !== sessionId) return;
+      setAlertStatus((current) => {
+        if (current === 'cancelled' || current === 'resolved' || current === 'idle') {
+          return current;
+        }
+        if (current !== 'received') {
+          pushNotification('Alert received by 112 control room', '112 नियंत्रण कक्ष को अलर्ट प्राप्त हुआ');
+        }
+        return 'received';
+      });
+      setAlertStartTime((prev) => prev ?? formatTimeNow());
+    },
+    [pushNotification]
+  );
 
   const triggerSos = useCallback((): 'sending' | 'received' | 'failed' => {
     // Repeated taps: if already active, do not create a duplicate alert
@@ -168,6 +206,7 @@ export function SosProvider({ children }: { children: React.ReactNode }) {
 
     if (networkStatus === 'offline') {
       setAlertStatus('failed');
+      pushNotification('Alert not sent — no internet connection', 'अलर्ट नहीं भेजा जा सका');
       return 'failed';
     }
 
@@ -182,21 +221,23 @@ export function SosProvider({ children }: { children: React.ReactNode }) {
     }, 2200);
 
     return 'sending';
-  }, [alertStatus, clearSendTimer, confirmAlertReceivedForSession, networkStatus]);
+  }, [alertStatus, clearSendTimer, confirmAlertReceivedForSession, networkStatus, pushNotification]);
 
   const confirmAlertReceived = useCallback(() => {
     clearSendTimer();
     if (networkStatus === 'offline') {
       setAlertStatus('failed');
+      pushNotification('Alert not sent — no internet connection', 'अलर्ट नहीं भेजा जा सका');
       return;
     }
     confirmAlertReceivedForSession(activeSessionIdRef.current);
-  }, [clearSendTimer, confirmAlertReceivedForSession, networkStatus]);
+  }, [clearSendTimer, confirmAlertReceivedForSession, networkStatus, pushNotification]);
 
   const failAlert = useCallback(() => {
     clearSendTimer();
     setAlertStatus('failed');
-  }, [clearSendTimer]);
+    pushNotification('Alert not sent — no internet connection', 'अलर्ट नहीं भेजा जा सका');
+  }, [clearSendTimer, pushNotification]);
 
   const cancelAlert = useCallback(() => {
     clearSendTimer();
@@ -206,6 +247,7 @@ export function SosProvider({ children }: { children: React.ReactNode }) {
     setAlertEndTime(endStr);
     setFlashOn(false);
     setDiscreetMode(false);
+    pushNotification('SOS alert cancelled', 'SOS अलर्ट रद्द किया गया');
     setHistory((prev) => [
       {
         id: `inc-${Date.now()}`,
@@ -217,7 +259,7 @@ export function SosProvider({ children }: { children: React.ReactNode }) {
       },
       ...prev,
     ]);
-  }, [alertStartTime, clearSendTimer]);
+  }, [alertStartTime, clearSendTimer, pushNotification]);
 
   const stopAlertAsSafe = useCallback(() => {
     clearSendTimer();
@@ -227,6 +269,7 @@ export function SosProvider({ children }: { children: React.ReactNode }) {
     setAlertEndTime(endStr);
     setFlashOn(false);
     setDiscreetMode(false);
+    pushNotification('Marked safe — alert stopped', 'सुरक्षित चिह्नित — अलर्ट रोका गया');
     const mins = Math.max(1, Math.ceil(recordingSeconds / 60));
     const notifiedCount = contacts.filter((c) => c.status === 'notified').length;
     setHistory((prev) => [
@@ -240,7 +283,7 @@ export function SosProvider({ children }: { children: React.ReactNode }) {
       },
       ...prev,
     ]);
-  }, [alertStartTime, clearSendTimer, contacts, recordingSeconds]);
+  }, [alertStartTime, clearSendTimer, contacts, pushNotification, recordingSeconds]);
 
   const resetAlertToIdle = useCallback(() => {
     clearSendTimer();
@@ -248,6 +291,7 @@ export function SosProvider({ children }: { children: React.ReactNode }) {
     setRecordingSeconds(0);
     setFlashOn(false);
     setDiscreetMode(false);
+    setIncidentNote(null);
   }, [clearSendTimer]);
 
   const toggleFlash = useCallback(() => {
@@ -330,6 +374,36 @@ export function SosProvider({ children }: { children: React.ReactNode }) {
     setCallToast(null);
   }, []);
 
+  const toggleVolunteerAssist = useCallback(() => {
+    setVolunteerAssist((prev) => !prev);
+  }, []);
+
+  const toggleSilentComm = useCallback(() => {
+    setSilentComm((prev) => !prev);
+  }, []);
+
+  const startTrackMe = useCallback(() => {
+    setTrackMeActive(true);
+  }, []);
+
+  const stopTrackMe = useCallback(() => {
+    setTrackMeActive(false);
+  }, []);
+
+  const sendIncidentNote = useCallback((text: string) => {
+    const trimmed = text.trim();
+    if (!trimmed) return;
+    setIncidentNote(trimmed);
+  }, []);
+
+  const markNotificationsRead = useCallback(() => {
+    setNotifications((prev) =>
+      prev.some((n) => !n.read) ? prev.map((n) => ({ ...n, read: true })) : prev
+    );
+  }, []);
+
+  const unreadCount = notifications.filter((n) => !n.read).length;
+
   const station: StationInfo = {
     ...DEFAULT_STATION,
     address: location.address,
@@ -354,6 +428,12 @@ export function SosProvider({ children }: { children: React.ReactNode }) {
         contacts,
         history,
         callToast,
+        volunteerAssist,
+        silentComm,
+        trackMeActive,
+        incidentNote,
+        notifications,
+        unreadCount,
         loginWithOtp,
         logout,
         triggerSos,
@@ -372,6 +452,12 @@ export function SosProvider({ children }: { children: React.ReactNode }) {
         addEmergencyContact,
         triggerCallFeedback,
         dismissCallToast,
+        toggleVolunteerAssist,
+        toggleSilentComm,
+        startTrackMe,
+        stopTrackMe,
+        sendIncidentNote,
+        markNotificationsRead,
       }}
     >
       {children}

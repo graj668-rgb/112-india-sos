@@ -1,12 +1,16 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { AppHeader } from '../components/AppHeader';
 import { EmergencyDock } from '../components/EmergencyDock';
 import { MobileShell } from '../components/MobileShell';
+import { QuickActions } from '../components/QuickActions';
 import { SosButton } from '../components/SosButton';
 import { StationCard } from '../components/StationCard';
+import { useSos } from '../context/SosContext';
 
 export function HomeScreen() {
+  const navigate = useNavigate();
+  const { unreadCount, logout } = useSos();
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
@@ -26,7 +30,7 @@ export function HomeScreen() {
               <span className="material-symbols-outlined text-title-md" aria-hidden="true">
                 menu
               </span>
-              <span className="font-headline text-label-sm">Menu</span>
+              <span className="font-headline text-body-md">Menu</span>
             </button>
 
             {menuOpen && (
@@ -59,6 +63,49 @@ export function HomeScreen() {
                     SOS History · <span lang="hi">इतिहास</span>
                   </span>
                 </Link>
+                <Link
+                  to="/notifications"
+                  onClick={() => setMenuOpen(false)}
+                  className="min-h-[48px] px-gutter-md flex items-center justify-between gap-gutter-sm text-on-surface hover:bg-surface-container-low"
+                >
+                  <div className="flex items-center gap-gutter-sm">
+                    <span className="material-symbols-outlined text-title-md text-primary" aria-hidden="true">
+                      notifications
+                    </span>
+                    <span className="font-body text-body-md">Notifications</span>
+                  </div>
+                  {unreadCount > 0 && (
+                    <span className="px-2 py-0.5 rounded-full bg-primary text-on-primary font-mono text-label-sm tabular-nums">
+                      {unreadCount}
+                    </span>
+                  )}
+                </Link>
+                <Link
+                  to="/about"
+                  onClick={() => setMenuOpen(false)}
+                  className="min-h-[48px] px-gutter-md flex items-center gap-gutter-sm text-on-surface hover:bg-surface-container-low"
+                >
+                  <span className="material-symbols-outlined text-title-md text-primary" aria-hidden="true">
+                    info
+                  </span>
+                  <span className="font-body text-body-md">About us</span>
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    logout();
+                    navigate('/');
+                  }}
+                  className="min-h-[48px] px-gutter-md flex items-center gap-gutter-sm text-on-surface hover:bg-surface-container-low text-left"
+                >
+                  <span className="material-symbols-outlined text-title-md text-primary" aria-hidden="true">
+                    logout
+                  </span>
+                  <span className="font-body text-body-md">
+                    Log out · <span lang="hi">लॉग आउट</span>
+                  </span>
+                </button>
               </nav>
             )}
           </div>
@@ -76,22 +123,7 @@ export function HomeScreen() {
         <section className="w-full flex flex-col gap-gutter-sm" aria-label="Station and Services">
           <StationCard showAdjustPin />
 
-          <Link
-            to="/services"
-            className="w-full min-h-[48px] bg-surface-container-lowest border border-outline rounded-lg px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
-          >
-            <div className="flex items-center gap-gutter-sm">
-              <span className="material-symbols-outlined text-title-md text-primary" aria-hidden="true">
-                emergency
-              </span>
-              <span className="font-headline text-label-lg text-primary">
-                Other services · <span lang="hi">अन्य सेवाएं</span>
-              </span>
-            </div>
-            <span className="material-symbols-outlined text-title-md text-primary" aria-hidden="true">
-              chevron_right
-            </span>
-          </Link>
+          <QuickActions />
         </section>
       </main>
 

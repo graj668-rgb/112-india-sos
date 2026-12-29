@@ -16,14 +16,14 @@ export function StationCard({ compact = false, showAdjustPin = false }: StationC
           {station.name} · {station.force}
         </p>
         <div className="flex flex-wrap items-center gap-gutter-sm">
-          <span className="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-warning-container text-on-warning-container font-body text-label-sm">
-            <span className="material-symbols-outlined text-body-md" aria-hidden="true">
+          <span className="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-warning-container text-on-warning-container font-body text-body-md">
+            <span className="material-symbols-outlined text-title-md" aria-hidden="true">
               warning
             </span>
             <span>{station.borderWarning}</span>
           </span>
         </div>
-        <p className="font-body text-label-sm text-on-surface-variant tabular-nums">
+        <p className="font-body text-body-md text-on-surface-variant tabular-nums">
           {station.address} · ±{station.accuracyMeters} m
         </p>
       </article>
@@ -35,7 +35,7 @@ export function StationCard({ compact = false, showAdjustPin = false }: StationC
       className="w-full bg-surface-container-lowest/95 border border-outline rounded-lg p-gutter-md flex flex-col gap-gutter-xs"
       aria-label="Police Station Jurisdiction"
     >
-      <p className="font-body text-label-sm text-on-surface-variant">
+      <p className="font-body text-body-md text-on-surface-variant">
         Your police station · <span lang="hi">आपका थाना</span>
       </p>
       <p className="font-headline text-headline-md font-bold text-on-surface">{station.name}</p>
@@ -43,8 +43,8 @@ export function StationCard({ compact = false, showAdjustPin = false }: StationC
         {station.post} · {station.force}
       </p>
       <div className="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
-        <span className="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-warning-container text-on-warning-container font-body text-label-sm">
-          <span className="material-symbols-outlined text-body-md" aria-hidden="true">
+        <span className="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-warning-container text-on-warning-container font-body text-body-md">
+          <span className="material-symbols-outlined text-title-md" aria-hidden="true">
             warning
           </span>
           <span>{station.borderWarning}</span>
@@ -52,9 +52,9 @@ export function StationCard({ compact = false, showAdjustPin = false }: StationC
         {location.status === 'approximate' && (
           <Link
             to="/location"
-            className="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-primary-container text-on-primary-container font-headline text-label-sm hover:opacity-90"
+            className="min-h-[48px] inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-primary-container text-on-primary-container font-headline text-body-md hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
           >
-            <span className="material-symbols-outlined text-body-md" aria-hidden="true">
+            <span className="material-symbols-outlined text-title-md" aria-hidden="true">
               edit_location_alt
             </span>
             <span>Location approximate · Move pin</span>
@@ -68,7 +68,7 @@ export function StationCard({ compact = false, showAdjustPin = false }: StationC
         {showAdjustPin && (
           <Link
             to="/location"
-            className="font-headline text-label-sm text-primary underline shrink-0 py-1"
+            className="min-h-[48px] inline-flex items-center font-headline text-body-md text-primary underline shrink-0 px-gutter-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
           >
             Adjust pin
           </Link>

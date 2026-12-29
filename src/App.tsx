@@ -1,19 +1,23 @@
 import { useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { SosProvider } from './context/SosContext';
+import { AboutScreen } from './screens/AboutScreen';
 import { AlertEndedScreen } from './screens/AlertEndedScreen';
 import { CameraViewScreen } from './screens/CameraViewScreen';
+import { ChatScreen } from './screens/ChatScreen';
 import { FailedToSendScreen } from './screens/FailedToSendScreen';
 import { HistoryScreen } from './screens/HistoryScreen';
 import { HomeScreen } from './screens/HomeScreen';
 import { LocationPinScreen } from './screens/LocationPinScreen';
 import { LoginOtpScreen } from './screens/LoginOtpScreen';
 import { MoreDetailsScreen } from './screens/MoreDetailsScreen';
+import { NotificationsScreen } from './screens/NotificationsScreen';
 import { OtherServicesScreen } from './screens/OtherServicesScreen';
 import { ProfileScreen } from './screens/ProfileScreen';
 import { ReceivedScreen } from './screens/ReceivedScreen';
 import { SendingScreen } from './screens/SendingScreen';
 import { SplashScreen } from './screens/SplashScreen';
+import { TrackMeScreen } from './screens/TrackMeScreen';
 
 const ROUTE_TITLES: Record<string, string> = {
   '/': '112 India SOS — Emergency Response',
@@ -29,6 +33,10 @@ const ROUTE_TITLES: Record<string, string> = {
   '/ended': 'Alert Ended | 112 India SOS',
   '/profile': 'Profile | 112 India SOS',
   '/history': 'SOS History | 112 India SOS',
+  '/trackme': 'TrackMe | 112 India SOS',
+  '/chat': 'Chat | 112 India SOS',
+  '/notifications': 'Notifications | 112 India SOS',
+  '/about': 'About | 112 India SOS',
 };
 
 function DocumentTitleSync() {
@@ -57,6 +65,10 @@ export function AppRoutes() {
         <Route path="/ended" element={<AlertEndedScreen />} />
         <Route path="/profile" element={<ProfileScreen />} />
         <Route path="/history" element={<HistoryScreen />} />
+        <Route path="/trackme" element={<TrackMeScreen />} />
+        <Route path="/chat" element={<ChatScreen />} />
+        <Route path="/notifications" element={<NotificationsScreen />} />
+        <Route path="/about" element={<AboutScreen />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </>

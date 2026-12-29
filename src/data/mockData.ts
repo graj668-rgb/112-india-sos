@@ -1,4 +1,5 @@
 import type {
+  AppNotification,
   EmergencyContact,
   EmergencyService,
   IncidentRecord,
@@ -16,14 +17,18 @@ export const DEFAULT_STATION: StationInfo = {
   phone: '+911122624321',
 };
 
+// TODO(confirm): use the number shown in the government app
+export const ELDERLY_HELPLINE_NUMBER = '—';
+
+// TODO(review): verify Hindi service names with a native Hindi speaker
 export const EMERGENCY_SERVICES: EmergencyService[] = [
   { id: 'police', name: 'Police', nameHi: 'पुलिस', number: '112', icon: 'local_police' },
   { id: 'fire', name: 'Fire', nameHi: 'अग्निशमन', number: '101', icon: 'local_fire_department' },
-  { id: 'ambulance', name: 'Ambulance', nameHi: 'एम्बुलेंस', number: '108', icon: 'medical_services' },
-  { id: 'women', name: 'Women', nameHi: 'महिला हेल्पलाइन', number: '1091', icon: 'woman' },
-  { id: 'childline', name: 'Childline', nameHi: 'चाइल्ड हेल्पलाइन', number: '1098', icon: 'child_care' },
-  { id: 'cyber', name: 'Cyber Crime', nameHi: 'साइबर अपराध', number: '1930', icon: 'security' },
+  { id: 'medical', name: 'Medical', nameHi: 'चिकित्सा सेवा', number: '108', icon: 'medical_services' },
   { id: 'disaster', name: 'Disaster', nameHi: 'आपदा प्रबंधन', number: '1078', icon: 'flood' },
+  { id: 'woman', name: 'Woman', nameHi: 'महिला हेल्पलाइन', number: '1091', icon: 'woman' },
+  { id: 'child', name: 'Child', nameHi: 'चाइल्ड हेल्पलाइन', number: '1098', icon: 'child_care' },
+  { id: 'elderly', name: 'Elderly', nameHi: 'वरिष्ठ नागरिक', number: ELDERLY_HELPLINE_NUMBER, icon: 'elderly' },
   { id: 'railway', name: 'Railway', nameHi: 'रेलवे मदद', number: '139', icon: 'train' },
 ];
 
@@ -85,5 +90,22 @@ export const INITIAL_HISTORY: IncidentRecord[] = [
     durationLabel: '1 min',
     status: 'cancelled',
     contactsNotified: 0,
+  },
+];
+
+export const INITIAL_NOTIFICATIONS: AppNotification[] = [
+  {
+    id: 'notif-seed-1',
+    title: 'PS Kondli jurisdiction updated',
+    titleHi: 'थाना कोंडली क्षेत्र अपडेट किया गया',
+    time: '08:30',
+    read: false,
+  },
+  {
+    id: 'notif-seed-2',
+    title: 'Emergency contact Priya verified',
+    titleHi: 'आपातकालीन संपर्क प्रिया सत्यापित',
+    time: 'Yesterday',
+    read: true,
   },
 ];

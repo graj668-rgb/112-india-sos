@@ -49,7 +49,7 @@ export function CameraViewScreen() {
           <span className="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">
             check_circle
           </span>
-          <span className="font-body text-label-sm">
+          <span className="font-body text-body-md">
             Alert received · Sharing {cameraMode === 'split' ? 'front + rear' : cameraMode} · last
             sent 4 s ago
           </span>
@@ -64,7 +64,7 @@ export function CameraViewScreen() {
                   face
                 </span>
               </div>
-              <span className="relative z-10 px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-lowest/95 border border-outline font-headline text-label-sm text-on-surface">
+              <span className="relative z-10 px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-lowest/95 border border-outline font-headline text-body-md text-on-surface">
                 Front
               </span>
             </div>
@@ -77,7 +77,7 @@ export function CameraViewScreen() {
                   streetview
                 </span>
               </div>
-              <span className="relative z-10 px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-lowest/95 border border-outline font-headline text-label-sm text-on-surface">
+              <span className="relative z-10 px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-lowest/95 border border-outline font-headline text-body-md text-on-surface">
                 Rear
               </span>
             </div>
@@ -102,8 +102,8 @@ export function CameraViewScreen() {
                   onClick={() => setCameraMode(m.id)}
                   className={
                     active
-                      ? 'min-h-[48px] px-gutter-xs rounded bg-primary text-on-primary font-headline text-label-sm flex items-center justify-center gap-gutter-xs'
-                      : 'min-h-[48px] px-gutter-xs rounded bg-surface-container-lowest text-on-surface font-headline text-label-sm flex items-center justify-center gap-gutter-xs'
+                      ? 'min-h-[48px] px-gutter-xs rounded bg-primary text-on-primary font-headline text-body-md flex items-center justify-center gap-gutter-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary'
+                      : 'min-h-[48px] px-gutter-xs rounded bg-surface-container-lowest text-on-surface font-headline text-body-md flex items-center justify-center gap-gutter-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary'
                   }
                 >
                   {active && (
@@ -121,7 +121,7 @@ export function CameraViewScreen() {
             type="button"
             aria-pressed={flashOn}
             onClick={toggleFlash}
-            className={`min-h-[48px] px-gutter-sm rounded border font-headline text-label-sm flex items-center justify-center gap-gutter-xs shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary ${
+            className={`min-h-[48px] px-gutter-sm rounded border font-headline text-body-md flex items-center justify-center gap-gutter-xs shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary ${
               flashOn
                 ? 'border-warning bg-warning-container text-on-warning-container'
                 : 'border-outline bg-surface-container-lowest text-primary hover:bg-surface-container-low'

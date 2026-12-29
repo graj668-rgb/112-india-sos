@@ -27,8 +27,13 @@ export function OtherServicesScreen() {
           {EMERGENCY_SERVICES.map((svc) => (
             <a
               key={svc.id}
-              href={`tel:${svc.number}`}
-              onClick={() => triggerCallFeedback(svc.number, `Calling ${svc.name} (${svc.number})`)}
+              href={`tel:${svc.number === '—' ? '112' : svc.number}`}
+              onClick={() =>
+                triggerCallFeedback(
+                  svc.number === '—' ? '112' : svc.number,
+                  `Calling ${svc.name} (${svc.number})`
+                )
+              }
               className="min-h-[96px] bg-surface-container-lowest border border-outline rounded-lg p-gutter-sm flex flex-col justify-between gap-gutter-xs hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
             >
               <div className="flex items-center justify-between gap-gutter-xs">

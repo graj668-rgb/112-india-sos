@@ -90,17 +90,31 @@ export function LocationPinScreen() {
         </header>
 
         <div className="flex-1 overflow-y-auto px-gutter-md py-gutter-sm flex flex-col gap-gutter-sm">
-          <div
-            role="status"
-            className="w-full bg-warning-container text-on-warning-container border border-warning rounded-lg px-gutter-sm py-gutter-xs flex items-center gap-gutter-sm"
-          >
-            <span className="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">
-              warning
-            </span>
-            <p className="font-body text-body-md text-pretty">
-              Location approximate (±120 m). Tap map or a landmark to move your pin.
-            </p>
-          </div>
+          {location.status === 'approximate' ? (
+            <div
+              role="status"
+              className="w-full bg-warning-container text-on-warning-container border border-warning rounded-lg px-gutter-sm py-gutter-xs flex items-center gap-gutter-sm"
+            >
+              <span className="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">
+                warning
+              </span>
+              <p className="font-body text-body-md text-pretty">
+                Location approximate (±{location.accuracyMeters} m). Tap map or a landmark to move your pin.
+              </p>
+            </div>
+          ) : (
+            <div
+              role="status"
+              className="w-full bg-surface-container-low text-on-surface border border-outline rounded-lg px-gutter-sm py-gutter-xs flex items-center gap-gutter-sm"
+            >
+              <span className="material-symbols-outlined text-title-md text-primary shrink-0" aria-hidden="true">
+                my_location
+              </span>
+              <p className="font-body text-body-md text-pretty">
+                GPS accurate (±{location.accuracyMeters} m). Tap a landmark to move your pin.
+              </p>
+            </div>
+          )}
 
           {/* Interactive Map Canvas */}
           <div
@@ -148,8 +162,8 @@ export function LocationPinScreen() {
               </text>
 
               <text
-                x="190"
-                y="99"
+                x="56"
+                y="116"
                 textAnchor="middle"
                 fill="#525252"
                 fontFamily="Noto Sans, sans-serif"
@@ -158,10 +172,10 @@ export function LocationPinScreen() {
               >
                 Thapar Gate Rd
               </text>
-              <circle cx="152" cy="126" r="4" fill="#4A2BC2" />
+              <circle cx="155" cy="140" r="4" fill="#4A2BC2" />
               <text
-                x="160"
-                y="129"
+                x="163"
+                y="152"
                 fill="#171717"
                 fontFamily="Noto Sans, sans-serif"
                 fontSize="10"
@@ -171,8 +185,8 @@ export function LocationPinScreen() {
               </text>
               <circle cx="124" cy="96" r="5" fill="#525252" />
               <text
-                x="116"
-                y="86"
+                x="114"
+                y="78"
                 textAnchor="end"
                 fill="#171717"
                 fontFamily="Noto Sans, sans-serif"
@@ -181,10 +195,10 @@ export function LocationPinScreen() {
               >
                 Thakur Chowk
               </text>
-              <circle cx="62" cy="52" r="4" fill="#00522C" />
+              <circle cx="62" cy="46" r="4" fill="#00522C" />
               <text
                 x="62"
-                y="43"
+                y="36"
                 textAnchor="middle"
                 fill="#00522C"
                 fontFamily="Noto Sans, sans-serif"
@@ -245,7 +259,7 @@ export function LocationPinScreen() {
               <span className="material-symbols-outlined text-title-md" aria-hidden="true">
                 my_location
               </span>
-              <span className="font-headline text-label-sm">GPS</span>
+              <span className="font-headline text-body-md">GPS</span>
             </button>
           </div>
 
@@ -260,8 +274,8 @@ export function LocationPinScreen() {
                   onClick={() => handleSnapPin(lm.leftPct, lm.topPct, lm.address, lm.id)}
                   className={
                     active
-                      ? 'min-h-[48px] px-gutter-sm rounded border border-primary bg-primary-container text-on-primary-container font-headline text-label-sm'
-                      : 'min-h-[48px] px-gutter-sm rounded border border-outline bg-surface-container-lowest text-on-surface font-headline text-label-sm hover:bg-surface-container-low'
+                      ? 'min-h-[48px] px-gutter-sm rounded border border-primary bg-primary-container text-on-primary-container font-headline text-body-md'
+                      : 'min-h-[48px] px-gutter-sm rounded border border-outline bg-surface-container-lowest text-on-surface font-headline text-body-md hover:bg-surface-container-low'
                   }
                 >
                   {lm.label}
@@ -272,7 +286,7 @@ export function LocationPinScreen() {
 
           {/* Selected Address Readout */}
           <div className="w-full bg-surface-container-low border border-outline rounded-lg px-gutter-md py-gutter-sm flex flex-col gap-gutter-xs">
-            <span className="font-body text-label-sm text-on-surface-variant">
+            <span className="font-body text-body-md text-on-surface-variant">
               Pinned area · <span lang="hi">चुना गया स्थान</span>
             </span>
             <p className="font-title text-title-md text-on-surface">{draftAddress}</p>
