@@ -35,7 +35,7 @@ export function SendingScreen() {
         }
       />
 
-      <main className="flex-1 px-gutter-md py-gutter-sm flex flex-col justify-start gap-gutter-sm">
+      <main className="flex-1 min-h-0 overflow-y-auto px-gutter-md py-gutter-sm flex flex-col justify-start gap-gutter-sm">
         <button
           type="button"
           onClick={confirmAlertReceived}

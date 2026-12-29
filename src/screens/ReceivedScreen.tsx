@@ -21,35 +21,37 @@ export function ReceivedScreen() {
 
   if (discreetMode) {
     return (
-      <div className="min-h-screen w-full max-w-md mx-auto bg-black text-[#BDBDBD] p-gutter-lg flex flex-col justify-between">
-        <div className="flex flex-col gap-gutter-sm">
-          <p className="font-mono text-mono-md tabular-nums">
-            112 SOS ACTIVE · REC {formatRecTimer(recordingSeconds)}
-          </p>
-          <p className="font-body text-body-md">
-            Silent capture active. No camera preview, no flash, no sound.
-          </p>
+      <MobileShell className="!bg-black text-[#BDBDBD]">
+        <div className="flex-1 min-h-0 p-gutter-lg flex flex-col justify-between overflow-y-auto">
+          <div className="flex flex-col gap-gutter-sm">
+            <p className="font-mono text-mono-md tabular-nums">
+              112 SOS ACTIVE · REC {formatRecTimer(recordingSeconds)}
+            </p>
+            <p className="font-body text-body-md">
+              Silent capture active. No camera preview, no flash, no sound.
+            </p>
+          </div>
+          <div className="flex flex-col gap-gutter-sm">
+            <button
+              type="button"
+              onClick={toggleDiscreetMode}
+              className="min-h-[48px] w-full rounded border border-[#BDBDBD]/40 text-[#BDBDBD] font-headline text-label-lg"
+            >
+              Exit discreet view
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                stopAlertAsSafe();
+                navigate('/ended', { replace: true });
+              }}
+              className="min-h-[48px] w-full rounded border border-[#BDBDBD]/40 text-[#BDBDBD] font-headline text-label-lg"
+            >
+              I am safe · Stop alert
+            </button>
+          </div>
         </div>
-        <div className="flex flex-col gap-gutter-sm">
-          <button
-            type="button"
-            onClick={toggleDiscreetMode}
-            className="min-h-[48px] w-full rounded border border-[#BDBDBD]/40 text-[#BDBDBD] font-headline text-label-lg"
-          >
-            Exit discreet view
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              stopAlertAsSafe();
-              navigate('/ended', { replace: true });
-            }}
-            className="min-h-[48px] w-full rounded border border-[#BDBDBD]/40 text-[#BDBDBD] font-headline text-label-lg"
-          >
-            I am safe · Stop alert
-          </button>
-        </div>
-      </div>
+      </MobileShell>
     );
   }
 

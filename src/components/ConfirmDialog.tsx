@@ -39,7 +39,7 @@ export function ConfirmDialog({
         e.preventDefault();
         onClose();
       }}
-      className="w-full max-w-sm rounded-lg border border-outline bg-surface-container-lowest p-gutter-md shadow-lg"
+      className="w-[calc(100%-32px)] max-w-[358px] rounded-lg border border-outline bg-surface-container-lowest p-gutter-md shadow-lg"
     >
       <div className="flex flex-col gap-gutter-md">
         <div className="flex flex-col gap-gutter-xs">

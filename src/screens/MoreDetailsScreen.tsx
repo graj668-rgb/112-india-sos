@@ -8,7 +8,7 @@ export function MoreDetailsScreen() {
   const [lang, setLang] = useState<'en' | 'hi'>('en');
 
   return (
-    <MobileShell className="!bg-on-surface/80 justify-end overflow-hidden max-h-[844px] h-screen">
+    <MobileShell className="!bg-on-surface/80 justify-end overflow-hidden">
       {/* Dimmed Backdrop Top Bar */}
       <Link
         to="/received"
