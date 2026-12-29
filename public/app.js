@@ -160,7 +160,7 @@ function renderSplash() {
         </a>
       `
     })}
-    <main class="flex-1 px-gutter-md py-gutter-sm flex flex-col items-center justify-between gap-gutter-sm">
+    <main class="flex-1 min-h-0 overflow-y-auto px-gutter-md py-gutter-sm flex flex-col items-center justify-between gap-gutter-sm">
       <section class="w-full flex-1 flex flex-col items-center justify-center py-gutter-xs" aria-label="Emergency SOS Trigger">
         <button type="button" id="sos-trigger-btn" class="w-[220px] h-[220px] rounded-full bg-error text-on-error flex flex-col items-center justify-center gap-gutter-xs text-center px-gutter-md hover:opacity-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
           <span class="font-display text-display-lg-mobile text-on-error">112 SOS</span>
@@ -172,7 +172,7 @@ function renderSplash() {
         ${renderStationCard({ showAdjustPin: true })}
       </section>
     </main>
-    <footer class="p-gutter-md bg-surface-container-lowest border-t border-outline flex flex-col gap-gutter-sm">
+    <footer class="p-gutter-md bg-surface-container-lowest border-t border-outline flex flex-col gap-gutter-sm shrink-0">
       ${renderCall112Button('outlined')}
     </footer>
   `;
@@ -181,7 +181,7 @@ function renderSplash() {
 function renderLogin() {
   return `
     ${renderHeader({ backTo: '/splash', title: 'Log in · लॉग इन', subtitle: '112 India' })}
-    <main class="flex-1 px-gutter-md py-gutter-md flex flex-col justify-start gap-gutter-md">
+    <main class="flex-1 min-h-0 overflow-y-auto px-gutter-md py-gutter-md flex flex-col justify-start gap-gutter-md">
       <section class="flex flex-col gap-gutter-xs">
         <h1 class="font-headline text-headline-lg text-on-surface">Sign in with OTP</h1>
         <p class="font-body text-body-md text-on-surface-variant">
@@ -223,7 +223,7 @@ function renderLogin() {
         </div>
       </section>
     </main>
-    <footer class="p-gutter-md bg-surface-container-lowest border-t border-outline flex flex-col gap-gutter-sm">
+    <footer class="p-gutter-md bg-surface-container-lowest border-t border-outline flex flex-col gap-gutter-sm shrink-0">
       ${renderCall112Button('outlined')}
     </footer>
   `;
@@ -251,7 +251,7 @@ function renderHome() {
         </div>
       `
     })}
-    <main class="flex-1 px-gutter-md py-gutter-sm flex flex-col items-center justify-between gap-gutter-sm">
+    <main class="flex-1 min-h-0 overflow-y-auto px-gutter-md py-gutter-sm flex flex-col items-center justify-between gap-gutter-sm">
       <section class="w-full flex-1 flex flex-col items-center justify-center py-gutter-xs" aria-label="Emergency SOS Trigger">
         <button type="button" id="sos-trigger-btn" class="w-[220px] h-[220px] rounded-full bg-error text-on-error flex flex-col items-center justify-center gap-gutter-xs text-center px-gutter-md hover:opacity-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
           <span class="font-display text-display-lg-mobile text-on-error">112 SOS</span>
@@ -271,7 +271,7 @@ function renderHome() {
         </a>
       </section>
     </main>
-    <footer class="p-gutter-md bg-surface-container-lowest border-t border-outline flex flex-col gap-gutter-sm">
+    <footer class="p-gutter-md bg-surface-container-lowest border-t border-outline flex flex-col gap-gutter-sm shrink-0">
       ${renderCall112Button('outlined')}
     </footer>
   `;
@@ -291,7 +291,7 @@ function renderOtherServices() {
 
   return `
     ${renderHeader({ backTo: state.loggedIn ? '/home' : '/splash', title: 'Other services', subtitle: 'अन्य आपातकालीन सेवाएं' })}
-    <main class="flex-1 px-gutter-md py-gutter-sm flex flex-col justify-start gap-gutter-sm">
+    <main class="flex-1 min-h-0 overflow-y-auto px-gutter-md py-gutter-sm flex flex-col justify-start gap-gutter-sm">
       <p class="font-body text-body-md text-on-surface-variant">Tap a service to call directly · सीधे कॉल करने के लिए चुनें</p>
       <section class="grid grid-cols-2 gap-gutter-sm" aria-label="8 Emergency Service Categories">
         ${services.map((s) => `
@@ -308,7 +308,7 @@ function renderOtherServices() {
         `).join('')}
       </section>
     </main>
-    <footer class="p-gutter-md bg-surface-container-lowest border-t border-outline flex flex-col gap-gutter-sm">
+    <footer class="p-gutter-md bg-surface-container-lowest border-t border-outline flex flex-col gap-gutter-sm shrink-0">
       ${renderCall112Button('outlined')}
     </footer>
   `;
@@ -317,7 +317,7 @@ function renderOtherServices() {
 function renderLocationPin() {
   const homeRoute = state.loggedIn ? '/home' : '/splash';
   return `
-    <div class="h-screen max-h-[844px] w-full flex flex-col justify-end bg-on-surface/80 overflow-hidden">
+    <div class="flex-1 min-h-0 w-full flex flex-col justify-end bg-on-surface/80 overflow-hidden">
       <a href="#${homeRoute}" class="px-gutter-md pt-gutter-md pb-gutter-sm flex items-center justify-between gap-gutter-sm text-on-primary/90 hover:text-on-primary shrink-0">
         <div class="flex items-center gap-gutter-xs">
           <span class="material-symbols-outlined text-title-md text-warning-container" aria-hidden="true">location_searching</span>
@@ -421,7 +421,7 @@ function renderSending() {
         </a>
       `
     })}
-    <main class="flex-1 px-gutter-md py-gutter-sm flex flex-col justify-start gap-gutter-sm">
+    <main class="flex-1 min-h-0 overflow-y-auto px-gutter-md py-gutter-sm flex flex-col justify-start gap-gutter-sm">
       <a href="#/received" class="w-full bg-surface-container-lowest border border-outline rounded-lg p-gutter-md flex flex-col gap-gutter-sm hover:bg-surface-container-low" aria-live="polite">
         <div class="flex items-center gap-gutter-md">
           <div class="w-12 h-12 shrink-0 rounded-full bg-primary-container text-on-primary-container border border-primary flex items-center justify-center">
@@ -444,7 +444,7 @@ function renderSending() {
 
       ${renderStationCard()}
     </main>
-    <footer class="p-gutter-md bg-surface-container-lowest border-t border-outline flex flex-col gap-gutter-sm">
+    <footer class="p-gutter-md bg-surface-container-lowest border-t border-outline flex flex-col gap-gutter-sm shrink-0">
       ${renderCall112Button('solid')}
       ${renderHoldButton({
         id: 'hold-cancel-btn',
@@ -463,7 +463,7 @@ function renderReceived() {
         <span class="px-gutter-sm py-1 rounded bg-success-container text-on-success-container font-mono text-mono-md tabular-nums whitespace-nowrap">SOS ACTIVE</span>
       `
     })}
-    <main class="flex-1 px-gutter-md py-gutter-sm flex flex-col justify-start gap-gutter-sm">
+    <main class="flex-1 min-h-0 overflow-y-auto px-gutter-md py-gutter-sm flex flex-col justify-start gap-gutter-sm">
       <section role="status" aria-live="polite" class="w-full bg-surface-container-lowest border border-success rounded-lg p-gutter-sm px-gutter-md flex flex-col gap-gutter-xs">
         <div class="flex items-center gap-gutter-sm">
           <div class="w-11 h-11 shrink-0 rounded-full bg-success-container text-on-success-container border border-success flex items-center justify-center">
@@ -517,7 +517,7 @@ function renderReceived() {
         </a>
       </div>
     </main>
-    <footer class="px-gutter-md py-gutter-sm bg-surface-container-lowest border-t border-outline flex flex-col gap-gutter-sm">
+    <footer class="px-gutter-md py-gutter-sm bg-surface-container-lowest border-t border-outline flex flex-col gap-gutter-sm shrink-0">
       ${renderCall112Button('solid')}
       ${renderHoldButton({
         id: 'hold-stop-btn',
@@ -545,7 +545,7 @@ function renderCamera() {
         </div>
       `
     })}
-    <main class="flex-1 px-gutter-md py-gutter-sm flex flex-col justify-start gap-gutter-sm">
+    <main class="flex-1 min-h-0 overflow-y-auto px-gutter-md py-gutter-sm flex flex-col justify-start gap-gutter-sm">
       <div class="w-full px-gutter-sm py-gutter-xs rounded bg-success-container text-on-success-container flex items-center gap-gutter-xs">
         <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">check_circle</span>
         <span class="font-body text-body-md">Alert received · Sharing ${state.cameraMode} · अलर्ट प्राप्त हुआ</span>
@@ -588,7 +588,7 @@ function renderCamera() {
 
       ${renderStationCard({ compact: true })}
     </main>
-    <footer class="p-gutter-md bg-surface-container-lowest border-t border-outline flex flex-col gap-gutter-sm">
+    <footer class="p-gutter-md bg-surface-container-lowest border-t border-outline flex flex-col gap-gutter-sm shrink-0">
       ${renderCall112Button('solid')}
       ${renderHoldButton({
         id: 'hold-stop-btn',
@@ -603,7 +603,7 @@ function renderCamera() {
 function renderMoreDetails() {
   const isHi = state.scriptLang === 'hi';
   return `
-    <div class="h-screen max-h-[844px] w-full flex flex-col justify-end bg-on-surface/80 overflow-hidden">
+    <div class="flex-1 min-h-0 w-full flex flex-col justify-end bg-on-surface/80 overflow-hidden">
       <a href="#/received" class="px-gutter-md pt-gutter-md pb-gutter-sm flex items-center justify-between gap-gutter-sm text-on-primary/90 hover:text-on-primary shrink-0">
         <div class="flex items-center gap-gutter-xs">
           <span class="material-symbols-outlined text-title-md text-success-container" aria-hidden="true">check_circle</span>
@@ -697,7 +697,7 @@ function renderFailed() {
         </div>
       `
     })}
-    <main class="flex-1 px-gutter-md py-gutter-sm flex flex-col justify-start gap-gutter-sm">
+    <main class="flex-1 min-h-0 overflow-y-auto px-gutter-md py-gutter-sm flex flex-col justify-start gap-gutter-sm">
       <section role="alert" aria-live="assertive" class="w-full bg-error-container text-on-error-container border border-error rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
         <div class="flex items-center gap-gutter-xs">
           <span class="material-symbols-outlined text-title-md" aria-hidden="true">wifi_off</span>
@@ -709,7 +709,7 @@ function renderFailed() {
       </section>
       ${renderStationCard()}
     </main>
-    <footer class="p-gutter-md bg-surface-container-lowest border-t border-outline flex flex-col gap-gutter-sm">
+    <footer class="p-gutter-md bg-surface-container-lowest border-t border-outline flex flex-col gap-gutter-sm shrink-0">
       ${renderCall112Button('solid')}
       <a href="#/sending" class="min-h-[48px] w-full px-gutter-md py-gutter-sm rounded bg-primary text-on-primary flex items-center justify-center gap-gutter-sm hover:opacity-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
         <span class="material-symbols-outlined text-title-md" aria-hidden="true">refresh</span>
@@ -732,7 +732,7 @@ function renderEnded() {
         <span class="px-gutter-sm py-1 rounded bg-surface-container text-on-surface-variant font-mono text-mono-md tabular-nums whitespace-nowrap">${isCancelled ? 'CANCELLED' : 'RESOLVED'}</span>
       `
     })}
-    <main class="flex-1 px-gutter-md py-gutter-md flex flex-col justify-start gap-gutter-md">
+    <main class="flex-1 min-h-0 overflow-y-auto px-gutter-md py-gutter-md flex flex-col justify-start gap-gutter-md">
       <section role="status" aria-live="polite" class="w-full bg-surface-container-lowest border border-success rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
         <div class="flex items-center gap-gutter-md">
           <div class="w-12 h-12 shrink-0 rounded-full bg-success-container text-on-success-container border border-success flex items-center justify-center">
@@ -768,7 +768,7 @@ function renderEnded() {
         </div>
       </section>
     </main>
-    <footer class="p-gutter-md bg-surface-container-lowest border-t border-outline flex flex-col gap-gutter-sm">
+    <footer class="p-gutter-md bg-surface-container-lowest border-t border-outline flex flex-col gap-gutter-sm shrink-0">
       <a href="#${homeRoute}" class="min-h-[48px] w-full px-gutter-md py-gutter-sm rounded bg-primary text-on-primary flex items-center justify-center gap-gutter-sm hover:opacity-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
         <span class="font-headline text-label-lg">Return to Home · होम पर लौटें</span>
       </a>
@@ -779,7 +779,7 @@ function renderEnded() {
 
 function renderDiscreet() {
   return `
-    <div class="min-h-screen w-full bg-[#000000] text-[#BDBDBD] p-gutter-md flex flex-col justify-between">
+    <div class="flex-1 min-h-0 w-full bg-[#000000] text-[#BDBDBD] p-gutter-md flex flex-col justify-between overflow-y-auto">
       <header class="flex items-center justify-between">
         <span class="font-mono text-mono-md tabular-nums">112 · SILENT</span>
         <span id="rec-timer-text" class="font-mono text-mono-md tabular-nums">REC ${formatRec(state.recSeconds)}</span>
@@ -804,7 +804,7 @@ function renderModal() {
   if (!state.modal) return '';
   if (state.modal === 'cancel-confirm') {
     return `
-      <div role="dialog" aria-modal="true" aria-labelledby="modal-title" class="fixed inset-0 z-30 bg-on-surface/50 flex items-center justify-center p-gutter-md">
+      <div role="dialog" aria-modal="true" aria-labelledby="modal-title" class="absolute inset-0 z-30 bg-on-surface/50 flex items-center justify-center p-gutter-md">
         <div class="w-full max-w-sm bg-surface-container-lowest border border-outline rounded-lg p-gutter-md flex flex-col gap-gutter-md">
           <div class="flex flex-col gap-gutter-xs">
             <h2 id="modal-title" class="font-headline text-title-md text-on-surface">Cancel emergency alert? · अलर्ट रद्द करें?</h2>
@@ -820,7 +820,7 @@ function renderModal() {
   }
   if (state.modal === 'stop-confirm') {
     return `
-      <div role="dialog" aria-modal="true" aria-labelledby="modal-title" class="fixed inset-0 z-30 bg-on-surface/50 flex items-center justify-center p-gutter-md">
+      <div role="dialog" aria-modal="true" aria-labelledby="modal-title" class="absolute inset-0 z-30 bg-on-surface/50 flex items-center justify-center p-gutter-md">
         <div class="w-full max-w-sm bg-surface-container-lowest border border-outline rounded-lg p-gutter-md flex flex-col gap-gutter-md">
           <div class="flex flex-col gap-gutter-xs">
             <h2 id="modal-title" class="font-headline text-title-md text-on-surface">Stop emergency alert? · अलर्ट रोकें?</h2>
@@ -836,7 +836,7 @@ function renderModal() {
   }
   if (state.modal === 'flash-warning') {
     return `
-      <div role="dialog" aria-modal="true" aria-labelledby="modal-title" class="fixed inset-0 z-30 bg-on-surface/50 flex items-center justify-center p-gutter-md">
+      <div role="dialog" aria-modal="true" aria-labelledby="modal-title" class="absolute inset-0 z-30 bg-on-surface/50 flex items-center justify-center p-gutter-md">
         <div class="w-full max-w-sm bg-surface-container-lowest border border-outline rounded-lg p-gutter-md flex flex-col gap-gutter-md">
           <div class="flex flex-col gap-gutter-xs">
             <h2 id="modal-title" class="font-headline text-title-md text-on-surface">Silent mode warning · फ्लैश चेतावनी</h2>
